@@ -9,7 +9,7 @@ import (
 	"time"
 
 	_ "github.com/CyberDruga/twitter-bot/src/args"
-	"github.com/CyberDruga/twitter-bot/src/cache"
+	// "github.com/CyberDruga/twitter-bot/src/cache"
 	"github.com/CyberDruga/twitter-bot/src/config"
 	"github.com/CyberDruga/twitter-bot/src/discord"
 	_ "github.com/CyberDruga/twitter-bot/src/logger"
@@ -36,9 +36,9 @@ func doIt() {
 		panic("Error: " + err.Error())
 	}
 
-	if err := cache.LoadCache(".cache"); err != nil {
-		panic("Error: " + err.Error())
-	}
+	// if err := cache.LoadCache(".cache"); err != nil {
+	// 	panic("Error: " + err.Error())
+	// }
 
 	// trap.Trap(func() { cache.SaveCache(CACHE_FILE) }, syscall.SIGTERM, syscall.SIGINT)
 
@@ -56,7 +56,7 @@ func doIt() {
 		_, bytes, err := con.ReadMessage()
 
 		if err != nil {
-			cache.SaveCache(CACHE_FILE)
+			// cache.SaveCache(CACHE_FILE)
 			log.Error("Connection error", "Error", err.Error())
 			return
 		}
@@ -104,16 +104,16 @@ func HandleTweets(rule config.Rule, message models.WebsocketMessage) {
 
 	first := true
 
-	cache.Lock()
-	defer cache.Unlock()
-	defer cache.SaveCache(CACHE_FILE)
+	// cache.Lock()
+	// defer cache.Unlock()
+	// defer cache.SaveCache(CACHE_FILE)
 
 	for _, tweet := range message.Tweets {
 
-		if slices.Contains(*cache.Tweets, tweet) {
-			log.Debug("Found in cache, ignoring.")
-			continue
-		}
+		// if slices.Contains(*cache.Tweets, tweet) {
+		// 	log.Debug("Found in cache, ignoring.")
+		// 	continue
+		// }
 
 		if strings.TrimSpace(tweet.Url) == "" {
 			log.Warn("Message contains white spaces, ignoring.", "tweet", tweet)
@@ -138,7 +138,7 @@ func HandleTweets(rule config.Rule, message models.WebsocketMessage) {
 			log.Error("Webhook error", "Error", err.Error())
 		}
 
-		cache.AddTweet(tweet)
+		// cache.AddTweet(tweet)
 
 		time.Sleep(1 * time.Second)
 
